@@ -1,1 +1,1 @@
-Welcome to the views_integration wiki!
+This is the developer documentation for ViEWS 3.
