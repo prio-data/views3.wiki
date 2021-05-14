@@ -87,6 +87,7 @@ docker run \
    -v $(pwd)/queryset_manager:/queryset_manager # Mount your code directory \
    -p 6000:80 \ # Publish port 80 on port 6000
    --env-file $AUTH_FILE \
+   --env-file ../services.env \ # Service-names and other settings 
    my_local_qsm \
    uvicorn --reload --port 80 --host 0.0.0.0 queryset_manager.app:app # Run with hot-reload
 ```
