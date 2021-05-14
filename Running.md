@@ -107,3 +107,18 @@ Now `curl 0.0.0.0:6000/foo` will return bar.
 Once you've made some cool changes, you can commit them to Github from the
 service repo. Remember to use branches. If you need to add new dependencies,
 add them to requirements.txt and rebuild the image. 
+
+## Publishing changes
+
+The process of updating ViEWS3 on the server is as follows:
+
+1. Changes are committed to github
+2. A new docker image is built and pushed to our internal Docker registry
+3. Images are pulled on our server (`docker-compose pull`)
+4. The services are restarted (`docker-compose restart`)
+
+Currently, the service principal we're using doesn't have push rights, so
+pushing a new image to prioreg cannot be done by everyone. If you need to get
+in updates without this privilege, you could log onto hermes, clone the
+integration repo with `--recurse-submodules`, and run `docker-compose build`.
+Then when you run `docker-compose up`, you'll be running with fresh images.
