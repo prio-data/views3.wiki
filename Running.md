@@ -94,7 +94,15 @@ docker run \
 
 This container is now reachable for the other services, and editable. Try
 editing the code in the queryset\_manager folder, the container logs should
-show uvicorn restarting whenever you make changes.
+show uvicorn restarting whenever you make changes. Try adding the following to queryset\_manager/app.py:
+```
+@app.get("foo")
+def handle_foo():
+   return "bar"
+```
+
+Now `curl 0.0.0.0:6000/foo` will return bar.
 
 Once you've made some cool changes, you can commit them to Github from the
-service repo. Remember to use branches.
+service repo. Remember to use branches. If you need to add new dependencies,
+add them to requirements.txt and rebuild the image. 
