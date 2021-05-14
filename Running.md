@@ -70,6 +70,12 @@ I want to do work on the `queryset-manager` service. To do this, I:
 3. Clone the code for queryset-manager by going into its folder and running `git pull`
 4. Build its image by running `docker build -t my_local_qsm .`
 
+Then you must create a variable containing the path to your authentication env file:
+
+```
+export AUTH_FILE=/your/path/here
+```
+
 Now you're ready to run. The command to run this container is a bit long, but
 I've commented to show what's going on:
 
@@ -80,7 +86,7 @@ docker run \
    --network views-integration # Attach it to the compose network \
    -v $(pwd)/queryset_manager:/queryset_manager # Mount your code directory \
    -p 6000:80 \ # Publish port 80 on port 6000
-   --env-file ../auth.env
+   --env-file $AUTH_FILE \
    my_local_qsm \
    uvicorn --reload --port 80 --host 0.0.0.0 queryset_manager.app:app # Run with hot-reload
 ```
