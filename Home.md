@@ -1,1 +1,6 @@
+
 This is the developer documentation for ViEWS 3.
+Here, you will find instructions for:
+
+* [How to run ViEWS 3 locally](Running)
+* [How to make contributions to ViEWS 3](Contributing)
