@@ -69,7 +69,7 @@ I want to do work on the `queryset-manager` service. To do this, I:
 2. Kill the queryset-manager service with `docker rm -f views_integration_queryset-manager_1`
 3. Clone the code for the services. From the views\_integration repo folder this can be done
    with `git submodule update --init --recursive`
-4. Build its image by running `docker build -t my\_local\_qsm .`
+4. Build its image by running `docker build -t my_local_qsm .`
 
 Then you must create a variable containing the path to your authentication env file:
 
