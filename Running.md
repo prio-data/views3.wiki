@@ -19,11 +19,23 @@ tricky to develop on. Not to worry! This step by step guide shows you how.
 
 ViEWS 3 uses Azure both for storing Docker Images, and for storing cached data.
 The Azure resources are not generally accessible, and require authentication to
-reach. 
+reach. You authenticate to Azure by providing an auth-file to the running
+containers. 
+
+To make the containers aware of the auth-file, create a file named `.env` in
+the directory containing the views 3 meta repo containing the following line:
+
+```
+AUTH_FILE=../path/../to/../auth/../file.env
+```
+
+This passes the authentication information on to each container, allowing them
+to communicate with Azure.
 
 ## Running
 
-Clone the prio-data/views\_integration repository. Then, inside the repo folder, do 
+Clone the prio-data/views3 repository. Then, inside the repo folder, do 
+
 ```
 docker-compose pull
 ```
@@ -40,73 +52,27 @@ Congratulations! You now have ViEWS3 running locally on your computer.
 
 ## Developing
 
-The way to do work on a service might seem a bit contrived at first, but makes
-sense if you think about it.  The "issue" is that each service does its work in
-concert with the others, and must therefore be connected to the network that
-the other services are running on. In addition, to avoid fiddling too much with
-configuration settings, your development instance of the service should be
-reachable at the URL the other services are expecting to find it.
-
-There are many ways to solve this, but one I've found to work well is to
-
-1. Kill the running service you want to work on
-2. Clone the code for the service you want to work on
-3. Build its image
-4. Run it in a container that
-   * Is connected to the same network as the rest of the services
-   * Has the same name as the service would have in the docker-compose
-   * Mounts the local code folder, overwriting the folder inside the container
-   * Runs uvicorn with --reload, which detects code-changes
-
-This setup means that you're running the service in the right context, while it
-is also editable.
-
-### Example
-
-I want to do work on the `queryset-manager` service. To do this, I:
-
-1. I launch the composition with `docker-compose up -d`.
-2. Kill the queryset-manager service with `docker rm -f views_integration_queryset-manager_1`
-3. Clone the code for the services. From the views\_integration repo folder this can be done
-   with `git submodule update --init --recursive`
-4. Build its image by running `docker build -t my_local_qsm .`
-
-Then you must create a variable containing the path to your authentication env file:
-
+To develop on the services comprising ViEWS 3, you need to rebuild and replace services with changes.
+First of all, you need the code for all of the services. If you have already cloned the prio-data/views3 meta-repository, enter it and run:
 ```
-export AUTH_FILE=/your/path/here
+git submodule init
+git pull --recurse-submodules
+```
+This downloads the repository for each service. You make changes to a service by editing the code within one of the repositories. Once you have edited some code, and want to see how it works in concert with the other services, run:
+```
+docker-compose build
 ```
 
-Now you're ready to run. The command to run this container is a bit long, but
-I've commented to show what's going on:
-
+Then to start the composition, you run
 ```
-docker run \
-   --rm \ # Ephemeral container
-   --name queryset-manager # This makes other services able to find it (same name) \
-   --network views-integration # Attach it to the compose network \
-   -v $(pwd)/queryset_manager:/queryset_manager # Mount your code directory \
-   -p 6000:80 \ # Publish port 80 on port 6000
-   --env-file $AUTH_FILE \
-   --env-file ../services.env \ # Service-names and other settings 
-   my_local_qsm \
-   uvicorn --reload --port 80 --host 0.0.0.0 queryset_manager.app:app # Run with hot-reload
+docker-compose up
 ```
 
-This container is now reachable for the other services, and editable. Try
-editing the code in the queryset\_manager folder, the container logs should
-show uvicorn restarting whenever you make changes. Try adding the following to queryset\_manager/app.py:
+A very practical one-liner that rebuilds and restarts only the services that have changed is:
 ```
-@app.get("foo")
-def handle_foo():
-   return "bar"
+docker-compose build && docker-compose up --no-deps -d
 ```
-
-Now `curl 0.0.0.0:6000/foo` will return bar.
-
-Once you've made some cool changes, you can commit them to Github from the
-service repo. Remember to use branches. If you need to add new dependencies,
-add them to requirements.txt and rebuild the image. 
+This lets you quickly iterate on services, seeing how they work after a quick compile-step.
 
 ## Publishing changes
 
