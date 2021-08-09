@@ -9,7 +9,7 @@ administrators.
 
 ### Docker
 
-[Docker][https://en.wikipedia.org/wiki/Docker_(software)]
+[Docker](https://en.wikipedia.org/wiki/Docker_(software))
 is the core technology to grasp for maintainers of ViEWS 3. All ViEWS 3
 services use Docker to facilitate predictable deployments, providing a 1:1
 dev-prod equivalence with complete portability.
