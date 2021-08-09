@@ -12,6 +12,27 @@ learning resources.
 
 ## Technologies
 
+### Language and idioms 
+
+The primary programming language used to write ViEWS 3 is Python, specifically
+Python 3.8. A deep and intimate knowledge of Python is necessary, although the
+ViEWS 3 codebase should be as simple and approachable as possible.
+
+ViEWS 3 is written in a mostly functional style, with an emphasis on simple,
+testable, composable granular functions. 
+
+In the context of Python, one slightly exotic aspect of the ViEWS 3 code is the
+use of monads for error handling. For a good introduction to how monads make
+programming with error-prone functions safer, see 
+[this excellent blogpost](https://fsharpforfunandprofit.com/rop/). 
+The monad implementation used is [pymonad](https://pypi.org/project/PyMonad/).
+
+In some parts of ViEWS, language and framework (numpy) "exploits" and tricks
+are used whenever large performance gains can be achieved. These sections of
+the code might be more difficult to read, but are rigorously tested, and should
+not need much "maintenance" 
+([example](https://github.com/prio-data/fast_views/blob/master/fast_views/inner_join.py)).
+
 ### Docker
 
 [Docker](https://en.wikipedia.org/wiki/Docker_(software))
@@ -28,11 +49,14 @@ For maintainers, it is important to be quite familiar with docker. Maintainers
 should understand how to write Dockerfiles and build Docker images.
 
 While Docker can be a bit difficult to understand at first, it will become your
-favorite tool once you've become used to its quirks! As an added bonus, Docker
-is the best (and only?) way to ensure complete reproducibility of computational
+favorite tool once you've become used to it! As an added bonus, Docker is the
+best (and only?) way to ensure complete reproducibility of computational
 processes, so you might also consider using Docker for your next paper
 replication material (for an example, see
 [this repo](https://github.com/peder2911/vdem_rnr)).
+
+A good book about Docker is 
+[Docker in Action](https://www.manning.com/books/docker-in-action-second-edition).
 
 ### uvicorn 
 
