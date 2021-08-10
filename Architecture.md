@@ -16,6 +16,12 @@ like a cell, a service interacts with its environment, and forms systems with
 other cells. In concert, cells and services form super-organisms that yield
 much more functionality than the sum of their parts. 
 
+Services become systems via communication. For ViEWS, this communication takes
+place in the form of JSON passed via HTTP. What this means, is that services
+that talk to other services via request libraries like `requests`, and that
+service processes are web servers, capable of handling such requests. Ergo, the
+system comprised is a network, similar to a collection of networked machines.
+
 <img src="img/services.jpg" alt="Services as cells" width=400 height=400>
 
 With recent developments in deployment technologies and practices, the analogy
@@ -39,3 +45,4 @@ The choice of Docker for deployment makes ViEWS 3 extremely portable. In
 addition, using a SOA makes it possible to partition different services between
 various hosts, increasing the scalability; the potential performance of the
 system.
+
