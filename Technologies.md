@@ -26,6 +26,17 @@ processes, so you might also consider using Docker for your next paper
 replication material (for an example, see
 [this repo](https://github.com/peder2911/vdem_rnr)).
 
+An important extension of Docker is 
+[Docker Compose](https://docs.docker.com/compose/), 
+which facilitates the common task of running multiple containers in concert. A
+composition is launched and managed by running commands in the same directory as a 
+[compose file](https://github.com/compose-spec/compose-spec/blob/master/spec.md). 
+Compose files let you define which images to use, whether launched containers
+should be networked together, whether they should share storage directories, as
+well as letting you set environment variables and other settings. Docker Swarm
+is a further extension, which includes self-healing, scaling, and multi-host
+capabilities.
+
 A good book about Docker is 
 [Docker in Action](https://www.manning.com/books/docker-in-action-second-edition).
 
