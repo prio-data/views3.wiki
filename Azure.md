@@ -29,8 +29,12 @@ work.
 Authenticating to the Azure Container Registry with Docker is done using the
 same values, but using the docker CLI. After also setting the `ACR_HOSTNAME`,
 the command is:
+
 ```
 docker login $ACR_HOSTNAME --username $AZURE_CLIENT_ID --password $AZURE_CLIENT_SECRET
 ```
+
+For more information about how to authenticate with ACR, see 
+[this link](https://docs.microsoft.com/en-us/azure/container-registry/container-registry-auth-service-principal)
 
 The proper authentication values are confidential. Talk to an administrator.
