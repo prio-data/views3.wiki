@@ -16,7 +16,7 @@ like a cell, a service interacts with its environment, and forms systems with
 other cells. In concert, cells and services form super-organisms that yield
 much more functionality than the sum of their parts. 
 
-[[img/services.png|alt=services]]
+[[img/services.png|alt=services | =400x400]]
 
 With recent developments in deployment technologies and practices, the analogy
 between a biological cell and a service can be extended further: Services can
