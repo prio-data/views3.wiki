@@ -10,6 +10,7 @@ referring to these articles whenever you come across something new:
 * [Technologies](Technologies)
 * [Best practices](BestPractices)
 * [How to add new transforms](Transforms)
+* [Azure](Azure)
 
 While the above articles aim to give a good introduction to all relevant
 topics, users should seek further documentation by following provided links.
