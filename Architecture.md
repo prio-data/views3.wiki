@@ -18,6 +18,8 @@ much more functionality than the sum of their parts.
 
 [[img/services.png|alt=services | =400x400]]
 
+<img src="img/services.png" alt="Services as cells" width=400 height=400>
+
 With recent developments in deployment technologies and practices, the analogy
 between a biological cell and a service can be extended further: Services can
 now be scaled up and down, like a superorganism creating and destroying
