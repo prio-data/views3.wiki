@@ -19,3 +19,18 @@ registry is used when storing and retrieving container images, by a
 maintainer.
 
 <img src="img/azure.jpg" alt="ViEWS and Azure" height=400 width=400>
+
+Authenticating to Azure is done in two ways. Services authenticate by setting
+three environment variables: `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and
+`AZURE_CLIENT_SECRET`. With these values set, the Python client libraries used
+by services use them to authenticate, gaining the proper credentials to do
+work.
+
+Authenticating to the Azure Container Registry with Docker is done using the
+same values, but using the docker CLI. After also setting the `ACR_HOSTNAME`,
+the command is:
+```
+docker login $ACR_HOSTNAME --username $AZURE_CLIENT_ID --password $AZURE_CLIENT_SECRET
+```
+
+The proper authentication values are confidential. Talk to an administrator.
