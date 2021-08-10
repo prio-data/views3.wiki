@@ -19,7 +19,7 @@ Prerequisites:
 
 ## Task 1: Running ViEWS 3
 
-ViEWS 3 is a [system of services][Architecture]. Each service runs in a
+ViEWS 3 is a [system of services](Architecture). Each service runs in a
 separate process, and communicates with other services over HTTP. Services are
 all [Docker containers](Technologies#docker), and can easily be put up using 
 [Docker Compose](Technologies#docker). 
