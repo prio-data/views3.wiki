@@ -6,7 +6,7 @@ to run ViEWS 3, how to fix common issues, and how to contribute new
 functionality to the system. After completing these tasks, you will have the
 competence to run and admin ViEWS 3.
 
-You should refer to the articles on the [architecture][Architecture] and
+You should refer to the articles on the [architecture](Architecture) and
 [technologies](Technologies) used whenever you come across a term or idea you
 are not yet familiar with. I strongly encourage you to follow the links in
 those articles, to get a good, solid understanding of concepts and technologies
