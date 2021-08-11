@@ -44,8 +44,9 @@ all [Docker containers](Technologies#docker), and can easily be put up using
 git clone https://github.com/prio-data/views3 $HOME/views3
 ```
 
-This oneline clones the [meta-repository](Technologies#git) into your home
-(user) directory. Of course, feel free to clone it to whatever folder you like.
+This oneliner clones the views3 repo into your home (user) directory. Of
+course, feel free to clone it to whatever folder you like.
+Note that views3 is a [metarepository](Technologies#git).
 
 ### Authenticating with Azure
 
