@@ -58,3 +58,43 @@ all ViEWS 3 uvicorn-driven apps have a common configuration scheme defined in th
 [uvicorn_deployment](https://github.com/prio-data/uvicorn_deployment)
 repository, in which a parent Docker image is defined from which all
 uvicorn-based services should inherit.
+
+## Git
+
+The ubiquitous versioning program Git is of course also used here. There are
+many good Git tutorials, which you should definitely go through regardless of
+your work on this project: Git is extremely useful for academic work, including
+writing, replication packages, et cetera.
+
+The definitive guide and reference for Git is 
+[Pro Git](https://git-scm.com/book/en/v2), 
+which is available online for free.
+
+One of the more obscure Git features, which is used for the views3 metarepository is 
+[git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
+Git submodules allows you to nest repositories inside other repositories. Each
+service lives in a separate repository, so the repository containing the entire
+system must necessarily contain other repositories. Here, a metarepository is
+just defined as a repository containing other repositories.
+
+Working with ViEWS 3, what you need to know about submodules is how they work
+when cloning / pulling a repository. By default, cloning a metarepository does
+not clone subrepositories. To do that, you need to explicitly tell git to
+recurse when cloning, by adding the `--recurse-submodules` flag, like so:
+
+```
+git clone --recurse-submodules http://github.com/prio-data/views3
+```
+
+Note that you only need the subrepositories for this repo if you are planning
+to develop the services, the docker-compose file lets you spin up the services
+without having to clone the code, since services are stored as images on ACR.
+
+If you've cloned a metarepo without this flag, you can still pull all of the
+subrepositories by running these commands in the metarepo:
+
+```
+git submodule update --init
+```
+
+This should clone each subrepository into their respective folders.
