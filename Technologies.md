@@ -98,3 +98,24 @@ git submodule update --init
 ```
 
 This should clone each subrepository into their respective folders.
+
+## CI / CD
+
+Continous integration / Continuous deployment is a term covering various
+practices for automating code deployment. Simply put, CI/CD involves making
+machines run the often repetetive and error-prone processes necessary to deploy
+and run code as applications.
+
+For teams, CI/CD is extremely valuable, since it involves codifying processes
+that may often be obscure, understood only by "operators" responsible for
+deployments. With CI / CD, these processes are stated as code, and may be
+versioned along with the code.
+
+ViEWS uses, and will extend its use of CI/CD to automate deployments, as far
+as possible. [Github Actions](https://docs.github.com/en/actions) 
+is our CI/CD tool of choice, since it is first-class integrated with Github,
+where ViEWS 3's code is hosted. Github Actions can be triggered by repository
+pushes, making it possible to launch builds (such as docker image builds)
+whenever new code is pushed, ensuring that downstream build products remain up
+to date. This eliminates ambiguity about code -> build, ensuring a predictable
+relationship between built and stored products, and code.
