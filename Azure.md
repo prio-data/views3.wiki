@@ -19,7 +19,7 @@ while secret and appconfig is used by most services in the system.
 Azure Container Registry (ACR) is used when storing and retrieving container
 _images_ (not _containers_, confusingly). Think of it as a place where
 "compiled" versions of the services are stored. For more about how Docker
-works, see [this article][Technologies#docker].
+works, see [this article](Technologies#docker).
 
 <img src="img/azure.jpg" alt="ViEWS and Azure" height=400 width=400>
 
