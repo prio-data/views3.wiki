@@ -24,6 +24,11 @@ docker-compose installed on your system with the following versions:
 * docker => 19.03.8
 * docker-compose >= 1.28.6
 
+If you're on OSX, you should use 
+[Docker Desktop](https://docs.docker.com/docker-for-mac/install/), 
+which should give you the CLI features you need. If you're on linux, you're
+probably a genius who doesn't need my help.
+
 With these two components installed, you are ready to run views 3 locally.
 
 ## Task 1: Running ViEWS 3
