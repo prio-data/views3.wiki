@@ -58,7 +58,7 @@ source $HOME/my_auth_file
 To see if this worked, try running this command and verify that it outputs a URL:
 
 ```
-echo $ACR_HOSTNAME
+echo $AZURE_PROJ_ACR_URL
 ```
 
 ### Log into ACR
@@ -73,13 +73,16 @@ After sourcing the auth file you've recieved (previous step), you can run the
 following command to log into the ACR:
 
 ```
-docker login $ACR_HOSTNAME --username $AZURE_CLIENT_ID --password $AZURE_CLIENT_SECRET
+for ACR_URL in $AZURE_BASE_ACR_URL $AZURE_PROJ_ACR_URL
+   do
+      docker login $ACR_URL --username $AZURE_CLIENT_ID --password $AZURE_CLIENT_SECRET
+   done
 ```
 
 To verify that you're logged in, try running this command:
 
 ```
-docker pull $ACR_HOSTNAME/uvicorn-deployment
+docker pull $AZURE_BASE_ACR_URL/prio-data/uvicorn-deployment:1.2.0
 ```
 
 This should download the uvicorn-deployment image to your system. This image is
