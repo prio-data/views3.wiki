@@ -82,10 +82,10 @@ for ACR_URL in $AZURE_BASE_ACR_URL $AZURE_PROJ_ACR_URL
 To verify that you're logged in, try running this command:
 
 ```
-docker pull $AZURE_BASE_ACR_URL/prio-data/uvicorn-deployment:1.2.0
+docker pull $AZURE_BASE_ACR_URL/prio-data/uvicorn_deployment:1.2.0
 ```
 
-This should download the uvicorn-deployment image to your system. This image is
+This should download the uvicorn_deployment image to your system. This image is
 the basis of many of the services used in ViEWS 3!
 
 ### Provide authentication to services
