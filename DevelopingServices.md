@@ -28,7 +28,12 @@ links for a complete introduction to unit testing:
 * [`unittest` module documentation](https://docs.python.org/3/library/unittest.html)
 
 Other unit testing frameworks are OK to use, but all existing tests for views 3
-and related libraries use unittest.
+and related libraries use `unittest`.
+
+## Single-service development
+
+Services that do not depend on other services, like the `base_data_retriever`,
+can also be tested individually, without having to run the other services.
 
 ## Why build?
 
