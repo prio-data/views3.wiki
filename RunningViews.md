@@ -17,5 +17,5 @@ needs to have the proper permissions. Containers run with user `1005`, so set
 this in the repository folder:
 
 ```
-chmod -R 1005:1005 ./logs
+chown -R 1005:1005 ./logs
 ```
