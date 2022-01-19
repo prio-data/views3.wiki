@@ -46,6 +46,21 @@ and `DOCKER_PASSWORD` (see
 [this file](https://github.com/prio-data/base_data_retriever/blob/master/.github/workflows/cicd.yml)
 for an example).
 
+It is important to remember to add the proper permissions to the `viewser`
+group, to allow viewser to upload new versions of the docker image to Docker
+hub, as permissions in the views3 organization are given on a per-repository
+basis. To do this, the repository needs to exist first: Create it by building
+and pushing the repository from the command line:
+
+```
+docker build -t views3/{name}:{version}
+docker push views3/{name}:{version}
+```
+
+Substituting `name` and `version` with appropriate values. Then, log in as an
+owner on the Docker hub and give the viewser team read/write permissions to the
+repository. Now CI/CD should work via Github Actions! 
+
 ## Python packages
 
 Packages are versioned using either Poetry, or in the `setup.py` for
