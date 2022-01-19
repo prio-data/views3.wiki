@@ -1,6 +1,8 @@
 
 # Architecture
 
+![Schematic](img/schematic.jpg)
+
 This article gives an overview of the architectural decisions made for ViEWS 3,
 as well as the infrastructure running the resulting system.
 
