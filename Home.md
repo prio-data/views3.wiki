@@ -10,7 +10,7 @@ maintain and develop views 3, while referring to further documentation
 * [Configuration](Configuration)
 * [Logging](Logs)
 * [Running ViEWS 3](RunningViews)
-* [ContinuousDelivery](CI/CD)
+* [CI/CD](ContinuousDelivery)
 * [Conventions](Conventions)
 
 This WIKI is a work in progress (as of dec. 2021)! The following information
