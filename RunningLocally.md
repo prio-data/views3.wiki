@@ -1,5 +1,5 @@
 
-# Running ViEWS 3 Locally
+# Running Views 3
 
 This section teaches you how to run ViEWS 3 locally. The skills taught here are
 fundamental for running ViEWS anywhere, as the system for managing images and
