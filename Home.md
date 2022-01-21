@@ -12,6 +12,7 @@ maintain and develop views 3, while referring to further documentation
 * [Running ViEWS 3](RunningViews)
 * [CI/CD](ContinuousDelivery)
 * [Conventions](Conventions)
+* [Developing the viewser CLI](TheCli)
 
 This WIKI is a work in progress (as of dec. 2021)! The following information
 _might_ be out of date, pending revision:
