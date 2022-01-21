@@ -7,4 +7,3 @@ named after their respective services. Each service has an access log file,
 which just shows requests, and an error log file, which shows general log
 messages according to the set `LOG_LEVEL` as well as tracebacks when things go
 wrong.
-

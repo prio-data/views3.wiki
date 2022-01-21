@@ -66,7 +66,8 @@ git clone https://github.com/prio-data/views3_config .
 ./install.py ../views3
 ```
 
-You should see a happy message.
+You should see a happy message. For more information about views 3
+configuration, see [the main article](Configuration).
 
 ### Get a database certificate
 
@@ -157,3 +158,6 @@ push your changes in a feature branch and submit a pull request. Once the PR is 
 As a closing note, remember not to push the above change to the docker-compose
 file to the views3 repository. To undo the change, do 
 `git checkout docker-compose.yml`.
+
+For more information about (best) practices when developing images, see 
+[this article](DevelopingServices).

@@ -51,14 +51,13 @@ version with either the same, or a different tag.
 
 To build a new version of an image, from one of the service repositories, you
 simply have to run `docker build -t $TAG .`. The `$TAG` should be the full
-image tag (including the registry, repository and version-tag).
+image tag (including the docker namespace, repository and version-tag).
 
 For example, if you wanted to build version `4.2.0` of the `my-user/my_service`
-service, and that service was stored in the `my-registry.azurecr.io` registry,
-you'd `cd` into `my_service` and run:
+service, you would `cd` into `my_service` and run:
 
 ```
-docker build -t my-registry.azurecr.io/my-user/my_service:4.2.0 .
+docker build -t views3/my_service:4.2.0 .
 ```
 
 If you have version `4.1.0` stored locally (check using `docker images`), and
@@ -66,23 +65,12 @@ you didn't change and of the requirements in the `requirements.txt` file, this
 build step should be pretty quick!
 
 Now, if your docker-compose file contains the tag
-`my-registry.azurecr.io/my-user/my_service:4.2.0` for creating the `my-service`
+`views3/my_service:4.2.0` for creating the `my-service`
 instance, you can simply run `docker-compose up` to spin up a new version that
 includes your local changes!
 
-## Image tagging
+## CI/CD
 
-The source of truth for what an image is tagged as, is its Git repository. The
-combination of a _remote url_ (f.ex.
-https://github.com/prio-data/base_data_retriever), a _semver git tag_ (f.ex.
-2.0.0), and a registry name (f.ex. my_registry) creates the following docker
-tag:
-
-```
-my_registry.azurecr.io/prio-data/base_data_retriever:2.0.0
-```
-
-This relationship is maintained by CI/CD, which automatically builds an image
-tagged in this way whenever a tagged commit is pushed. For local development,
-however, you need to emulate this tag compilation process. There is a script
-which does this for you, making it really easy to iterate locally:
+All services (should) have CI/CD routines in place. Each service repository has
+a cicd.yml file in the `.github/workflows` folder that describes the procedure. 
+For a description of CI/CD, see [this article](ContinuousDelivery).
